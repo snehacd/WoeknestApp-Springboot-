@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Manage Tasks</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: #f0f9f4; line-height: 1.6; }
+    header { background: rgba(0, 128, 128, 0.3); padding: 20px; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+    header h2 { font-size: 28px; }
+    .container { display: flex; min-height: calc(100vh - 140px); }
+    nav.sidebar { width: 280px; background: rgba(0, 128, 128, 0.2); padding: 30px 0; border-right: 1px solid rgba(255,255,255,0.2); }
+    nav.sidebar a { display: flex; align-items: center; color: #b2dfdb; text-decoration: none; margin: 5px 15px; padding: 15px 20px; border-radius: 15px; transition: all 0.3s ease; }
+    nav.sidebar a.active { background: linear-gradient(135deg, #00bfa5, #00897b); color: white; }
+    main { flex: 1; padding: 30px; }
+    main h3 { font-size: 32px; font-weight: 700; margin-bottom: 30px; position: relative; }
+    main h3::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 60px; height: 4px; background: linear-gradient(90deg, #00bfa5, #00897b); border-radius: 2px; }
+    .form-container { background: rgba(255,255,255,0.05); border-radius: 25px; padding: 40px; max-width: 800px; box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 6px; color: #b2dfdb; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #e0f7fa; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: #00bfa5; background: rgba(255,255,255,0.08); outline: none; }
+    .submit-btn { background: linear-gradient(135deg, #00bfa5, #00897b); color: white; border: none; padding: 12px 25px; border-radius: 15px; cursor: pointer; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .submit-btn:hover { box-shadow: 0 0 20px rgba(0,191,165,0.6); }
+    footer { background: rgba(0, 128, 128, 0.3); color: #b2dfdb; padding: 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+<header>
+  <h2><i class="fas fa-shield-alt"></i> Admin Panel</h2>
+</header>
+
+<div class="container">
+  <nav class="sidebar">
+    <a th:href="@{/admin/dashboard}"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+    <a th:href="@{/admin/manage-task}" class="active"><i class="fas fa-tasks"></i>Manage Tasks</a>
+    <a th:href="@{/admin/tasks}"><i class="fas fa-list-check"></i>Tasks</a>
+    <a th:href="@{/admin/manage-user}"><i class="fas fa-users-cog"></i>Manage Users</a>
+    <a th:href="@{/admin/users}"><i class="fas fa-users"></i>Users</a>
+    <a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i>Logout</a>
+  </nav>
+
+  <main>
+    <h3>Create New Task</h3>
+    <div class="form-container">
+      <form th:action="@{/admin/tasks}" method="post">
+        <div class="form-group">
+          <label for="title"><i class="fas fa-heading"></i> Task Title</label>
+          <input type="text" id="title" name="title" placeholder="Enter task title" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description"><i class="fas fa-align-left"></i> Description</label>
+          <textarea id="description" name="description" placeholder="Enter task description (optional)"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-users"></i> Assign to Users</label>
+          <select name="assigneeIds" multiple required>
+            <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.username}"></option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="startDate"><i class="fas fa-calendar-plus"></i> Start Date</label>
+          <input type="date" id="startDate" name="startDate" required>
+        </div>
+
+        <div class="form-group">
+          <label for="dueDate"><i class="fas fa-calendar-check"></i> Due Date</label>
+          <input type="date" id="dueDate" name="dueDate" required>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> Freeze Task?</label>
+          <input type="checkbox" name="frozen" value="true"> Yes, freeze this task immediately
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-plus-circle"></i> Create Task
+        </button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <p><i class="fas fa-copyright"></i> 2025 WorkNest Admin - Powered by Excellence</p>
+</footer>
+</body>
+</html>

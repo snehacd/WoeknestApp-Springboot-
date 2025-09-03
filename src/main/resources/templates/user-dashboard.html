@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Dashboard - WorkNest</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* ===== Reset & Base ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #10b981, #0f766e);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #1f2937;
+        }
+
+        /* ===== Header ===== */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        header h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1px;
+        }
+        header a {
+            background: linear-gradient(135deg, #f43f5e, #be123c);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+        header a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 63, 94, 0.4);
+        }
+
+        /* ===== Container ===== */
+        .container {
+            flex: 1;
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+            width: 100%;
+        }
+        h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* ===== Stats Cards ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: rgba(255,255,255,0.15);
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        }
+        .card h4 {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .card p {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* ===== Task Table ===== */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px;
+        }
+        th, td {
+            padding: 16px;
+            text-align: center;
+        }
+        th {
+            background: rgba(255,255,255,0.25);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        tr {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.2s ease;
+        }
+        tr:hover {
+            transform: scale(1.01);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        td {
+            font-size: 14px;
+            color: #1f2937;
+            font-weight: 500;
+        }
+
+        /* ===== Status Badges ===== */
+        .status {
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+        .PENDING { background: #f59e0b; color: white; }
+        .IN_PROGRESS { background: #3b82f6; color: white; }
+        .COMPLETED { background: #10b981; color: white; }
+        .DELAYED { background: #ef4444; color: white; }
+
+        /* ===== Footer ===== */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 13px;
+            border-top: 2px solid rgba(255,255,255,0.15);
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h2>WorkNest - User Dashboard</h2>
+    <a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</header>
+
+<div class="container">
+    <!-- Stats Section -->
+    <h3>Task Overview</h3>
+    <div class="stats">
+        <div class="card">
+            <h4><i class="fas fa-hourglass-start"></i> Pending</h4>
+            <p th:text="${counts.PENDING}">0</p>
+        </div>
+        <div class="card">
+            <h4><i class="fas fa-spinner"></i> In Progress</h4>
+            <p th:text="${counts.IN_PROGRESS}">0</p>
+        </div>
+        <div class="card">
+            <h4><i class="fas fa-check-circle"></i> Completed</h4>
+            <p th:text="${counts.COMPLETED}">0</p>
+        </div>
+        <div class="card">
+            <h4><i class="fas fa-exclamation-triangle"></i> Delayed</h4>
+            <p th:text="${counts.DELAYED}">0</p>
+        </div>
+    </div>
+
+    <!-- Task Table -->
+    <h3>My Tasks</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Start</th>
+                <th>Due</th>
+                <th>Progress</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="t : ${tasks}">
+                <td th:text="${t.id}">1</td>
+                <td th:text="${t.title}">Task Title</td>
+                <td><span class="status" th:text="${t.status}" th:classappend="${t.status}">PENDING</span></td>
+                <td th:text="${t.startDate}">2025-09-01</td>
+                <td th:text="${t.dueDate}">2025-09-10</td>
+                <td>
+                    <span th:if="${t.status.toString() == 'DELAYED'}">⏰ Delayed</span>
+                    <span th:unless="${t.status.toString() == 'DELAYED'}">✅ On Track</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer>
+    &copy; 2025 WorkNest. All rights reserved.
+</footer>
+</body>
+</html>
